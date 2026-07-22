@@ -1,5 +1,10 @@
 import type { Product } from './types';
 
+export const assetUrl = (path: string) => {
+  if (/^(?:https?:)?\/\//.test(path) || path.startsWith('data:')) return path;
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+};
+
 export const SITE = {
   name: 'Khalil Diallo Art',
   phoneDisplay: '75 834 75 95',
