@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowRight, Mail, Menu, MessageCircle, ShoppingBag, X } from 'lucide-react';
-import { SITE } from '../data';
+import { SITE, assetUrl } from '../data';
 
 export function PillButton({ href, children, light = false, onClick }: { href: string; children: ReactNode; light?: boolean; onClick?: () => void }) {
   return (
@@ -32,7 +32,7 @@ export function Header({ cartCount, onCart, solid = false }: { cartCount: number
   return (
     <header className={`header ${solid ? 'header-solid' : ''}`}>
       <a className="brand" href="#/" aria-label="Khalil Diallo Art — Accueil">
-        <img src="/images/logo.jpeg" alt="" />
+        <img src={assetUrl('/images/logo.jpeg')} alt="" />
         <span>Khalil Diallo<small>Art · Portraits au crayon</small></span>
       </a>
       <nav aria-label="Navigation principale">

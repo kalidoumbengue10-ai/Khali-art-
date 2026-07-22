@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Banknote, CheckCircle2, CreditCard, Minus, Plus, ShieldCheck, Smartphone, Trash2, X } from 'lucide-react';
-import { SITE, formatXof } from '../data';
+import { SITE, assetUrl, formatXof } from '../data';
 import { createOrder } from '../lib/store';
 import type { CartLine, Customer, Order, PaymentMethod } from '../types';
 
@@ -72,7 +72,7 @@ export default function CartDrawer({ open, lines, onClose, onQuantity, onClear }
         <div className="drawer-head"><div><span>Commande personnalisée</span><h2 id="cart-title">{step === 'cart' ? 'Votre panier' : step === 'checkout' ? 'Vos coordonnées' : 'Commande enregistrée'}</h2></div><button type="button" onClick={close} aria-label="Fermer"><X /></button></div>
 
         {step === 'cart' && <>
-          <div className="cart-lines">{lines.length ? lines.map((line) => <article key={line.product.id}><img src={line.product.image} alt="" /><div><span>{line.product.format}</span><h3>{line.product.shortName}</h3><strong>{formatXof(line.product.price)}</strong><div className="quantity"><button type="button" onClick={() => onQuantity(line.product.id, line.quantity - 1)} aria-label="Retirer une unité"><Minus /></button><b>{line.quantity}</b><button type="button" onClick={() => onQuantity(line.product.id, line.quantity + 1)} aria-label="Ajouter une unité"><Plus /></button></div></div><button className="remove" type="button" onClick={() => onQuantity(line.product.id, 0)} aria-label={`Supprimer ${line.product.name}`}><Trash2 /></button></article>) : <div className="cart-empty"><Banknote /><h3>Le panier attend votre histoire.</h3><p>Ajoutez un format depuis la boutique pour préparer votre commande.</p><a href="#/boutique" onClick={close}>Voir les portraits <ArrowRight /></a></div>}</div>
+          <div className="cart-lines">{lines.length ? lines.map((line) => <article key={line.product.id}><img src={assetUrl(line.product.image)} alt="" /><div><span>{line.product.format}</span><h3>{line.product.shortName}</h3><strong>{formatXof(line.product.price)}</strong><div className="quantity"><button type="button" onClick={() => onQuantity(line.product.id, line.quantity - 1)} aria-label="Retirer une unité"><Minus /></button><b>{line.quantity}</b><button type="button" onClick={() => onQuantity(line.product.id, line.quantity + 1)} aria-label="Ajouter une unité"><Plus /></button></div></div><button className="remove" type="button" onClick={() => onQuantity(line.product.id, 0)} aria-label={`Supprimer ${line.product.name}`}><Trash2 /></button></article>) : <div className="cart-empty"><Banknote /><h3>Le panier attend votre histoire.</h3><p>Ajoutez un format depuis la boutique pour préparer votre commande.</p><a href="#/boutique" onClick={close}>Voir les portraits <ArrowRight /></a></div>}</div>
           {lines.length > 0 && <div className="drawer-total"><div><span>Total proposé</span><strong>{formatXof(total)}</strong></div><p>Le tarif final et le créneau sont confirmés par Khalil avant paiement.</p><button type="button" onClick={() => setStep('checkout')}>Continuer <ArrowRight /></button></div>}
         </>}
 
